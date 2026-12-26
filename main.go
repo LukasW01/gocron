@@ -5,6 +5,7 @@ import (
 	"gocron/src"
 	"gocron/src/http"
 	"gocron/src/util"
+	"gocron/src/version"
 	"log"
 	"os"
 	"os/signal"
@@ -12,8 +13,6 @@ import (
 )
 
 var (
-	build    string
-	version  string
 	help     = flag.Bool("h", false, "display usage")
 	port     = flag.String("p", "18080", "bind healthcheck to a specific port, set to 0 to not open HTTP port at all")
 	schedule = flag.String("s", "* * * * *", "schedule the task the cron style")
@@ -29,7 +28,7 @@ func main() {
 		flag.Usage()
 		os.Exit(0)
 	}
-	log.Println("Running version:", version, "|", "Build:", build)
+	log.Println("Running version:", version.Version, "|", "Build:", version.Build, "|", "Type:", version.BuildType)
 
 	c, wg := cron.Create(*schedule, execArgs[0], execArgs[1:])
 	go cron.Start(c)
