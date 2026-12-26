@@ -25,14 +25,13 @@ jobs:
           for TARGET in linux-amd64 linux-arm64 linux-arm linux-386 linux-s390x linux-ppc64le darwin-amd64 darwin-arm64 windows-amd64; do
             GOOS=${TARGET%-*} GOARCH=${TARGET#*-} \
             go build -o dist/go-cron-$TARGET \
-              -ldflags "-X main.build=${GITHUB_SHA::7} -X main.version=${GITHUB_REF_NAME}" \
               main.go
           done
       
           for TARGET in linux-amd64 linux-arm64 linux-arm linux-386 linux-s390x linux-ppc64le; do
             GOOS=${TARGET%-*} GOARCH=${TARGET#*-} CGO_ENABLED=0 \
             go build -o dist/go-cron-$TARGET-static \
-              -ldflags "-X main.build=${GITHUB_SHA::7} -X main.version=${GITHUB_REF_NAME} -extldflags '-static'" \
+              -ldflags "-extldflags '-static'" \
               main.go
           done
       - name: GZ binaries
